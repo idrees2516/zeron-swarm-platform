@@ -28,6 +28,7 @@ mod images;
 mod intro_handoff;
 mod links;
 mod pasted;
+mod swarm;
 mod math;
 mod mcp;
 mod menu_bar;
@@ -614,6 +615,7 @@ fn script_host_at(cx: &mut WindowContext, path: PathBuf, entry: &str) -> ScriptH
         auth::install(cx, &host);
         agents::install(&host);
         mcp::install(&host);
+        swarm::install(&host);
         acp_registry::install(cx, &host);
         github::install(cx, &host);
         cloud::install(cx, &host);

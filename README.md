@@ -16,6 +16,24 @@ Download the latest release for your platform from [GitHub Releases](https://git
 
 No account or network connection is needed; sessions stay on your device. The desktop app is built on [zgx](https://zgx.zeron.sh) (native Rust with a hot-reloading Luau UI supporting plugins, templates, and themes) and updates itself.
 
+## Swarm orchestration
+
+Zeron also runs **agent swarms** — on this device, headless, or mirrored onto [Rivet](https://rivet.dev) durable objects. Give a prompt and a main agent plans it, a coordinator dispatches one worker per step (research with live web + code search, implementation, tests, sandbox verification, review), and the results stream live into Settings → Swarm:
+
+```bash
+export OMNIROUTE_API_KEY=…      # routed model calls (optional: narrative mode needs no key)
+export RIVET_ENDPOINT=…         # mirror agents onto Rivet durable objects (optional)
+zeron                          # then: Settings → Swarm → start a task
+```
+
+- **Durable checkpoints**: every agent is a script plus a cursor in SQLite — pause, resume, and crash-recovery all continue where they stopped.
+- **Sandbox verification**: generated code really runs — `nvx` micro-VMs, `unkernel` (Linux compiled to WebAssembly), Docker, or a plain process, auto-detected.
+- **Ripgrep over online repos**: Sourcegraph's streaming search, the GitHub code search API, or a shallow clone + the ripgrep engine itself.
+- **Computer use**: structural browser snapshots with refs (click/type/scroll), plus screenshots for vision grounding.
+- **OmniRoute**: one OpenAI-compatible endpoint routed per policy (quality / balanced / latency / cost) with fallback chains and usage stats.
+
+See [docs/swarm.md](docs/swarm.md) for the architecture and every environment variable.
+
 ## Headless (CLI)
 
 For servers and other machines without a display, such as a VPS that keeps agents running after you close your laptop. Linux only:

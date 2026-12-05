@@ -33,6 +33,11 @@ members = [
     "crates/visual-gpu",
     "crates/zatex",
     "crates/plugin-guard",
+    "crates/swarm",
+    "crates/swarm-route",
+    "crates/swarm-search",
+    "crates/swarm-sandbox",
+    "crates/swarm-computer",
     "apps/zeron",
 ]
 
@@ -73,6 +78,17 @@ zatex = { path = "crates/zatex" }
 zeron-visual = { path = "crates/visual" }
 zeron-visual-gpu = { path = "crates/visual-gpu" }
 zeron-plugin-guard = { path = "crates/plugin-guard" }
+zeron-swarm = { path = "crates/swarm" }
+zeron-swarm-route = { path = "crates/swarm-route" }
+zeron-swarm-search = { path = "crates/swarm-search" }
+zeron-swarm-sandbox = { path = "crates/swarm-sandbox" }
+zeron-swarm-computer = { path = "crates/swarm-computer" }
+
+# Ripgrep-as-a-library crates (same family BurntSushi ships for rg).
+grep-searcher = "0.1"
+grep-regex = "0.1"
+grep-matcher = "0.1"
+regex = "1"
 
 loro = "1.17"
 loro-protocol = "0.3"

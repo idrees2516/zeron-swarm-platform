@@ -2425,6 +2425,64 @@
         "remove": "Remove"
       }
     },
+    "swarm": {
+      "title": "Swarm",
+      "terms": "swarm agents orchestration tasks workers coordinator sandbox verification search memory rivet omniroute",
+      "description": "Run a swarm on your tasks: a main agent plans, a coordinator dispatches one worker per step, and every step gates on the sandbox verifier.",
+      "stats": {
+        "label": "This device's swarm",
+        "description": "Tasks, spawned agents, and the sandbox backend the engine detected.",
+        "loading": "connecting to the engine…"
+      },
+      "create": {
+        "label": "New swarm task",
+        "terms": "new create task prompt plan workers narrative llm policy",
+        "description": "The main agent plans your prompt; workers research, implement, test, verify in the sandbox, review, and hand off.",
+        "prompt": "What should the swarm build?",
+        "placeholder": "Build a slug helper for web URLs…",
+        "mode": "Mode: {mode}",
+        "policy": "Policy: {policy}",
+        "action": "Start swarm",
+        "running": "starting…",
+        "failed": "The swarm could not start."
+      },
+      "tasks": {
+        "title": "Swarm tasks",
+        "terms": "list tasks done running paused failed canceled",
+        "description": "Every swarm task on this device, with live progress.",
+        "empty": "No swarm tasks yet. Start one above."
+      },
+      "board": {
+        "title": "Task board",
+        "terms": "steps agents artifacts events verification pause resume cancel",
+        "description": "The open task's plan, workers, artifacts, and live event journal.",
+        "agents": "Agents",
+        "artifacts": "Artifacts (verified in the sandbox)",
+        "events": "Live events (newest first)",
+        "passed": "sandbox verification passed",
+        "failed": "sandbox verification failed",
+        "pause": "Pause",
+        "resume": "Resume",
+        "cancel": "Cancel",
+        "close": "Close"
+      },
+      "status": {
+        "queued": "queued",
+        "planning": "planning",
+        "running": "running",
+        "reviewing": "reviewing",
+        "verifying": "verifying",
+        "done": "done",
+        "failed": "failed",
+        "paused": "paused",
+        "canceled": "canceled",
+        "pending": "pending",
+        "active": "active",
+        "skipped": "skipped",
+        "idle": "idle",
+        "blocked": "blocked"
+      }
+    },
     "mcp": {
       "title": "MCP",
       "terms": "mcp servers model context protocol tools connectors integrations oauth vault linear notion sentry stripe vercel",

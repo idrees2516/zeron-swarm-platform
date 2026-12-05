@@ -2425,6 +2425,64 @@
         "remove": "移除"
       }
     },
+    "swarm": {
+      "title": "集群",
+      "terms": "集群 智能体 编排 任务 协作者 协调者 沙箱 验证 搜索 记忆 rivet omniroute",
+      "description": "用智能体集群处理任务：主智能体制定计划，协调者按步骤分派工作者，每一步都经过沙箱验证。",
+      "stats": {
+        "label": "本设备的集群",
+        "description": "任务数、生成的智能体数，以及引擎检测到的沙箱后端。",
+        "loading": "正在连接引擎…"
+      },
+      "create": {
+        "label": "新建集群任务",
+        "terms": "新建 创建 任务 提示 计划 工作者 模式 策略",
+        "description": "主智能体为你的提示制定计划；工作者负责调研、实现、测试、沙箱验证、评审和交付。",
+        "prompt": "想让集群做什么？",
+        "placeholder": "为网页 URL 写一个 slug 助手…",
+        "mode": "模式：{mode}",
+        "policy": "策略：{policy}",
+        "action": "启动集群",
+        "running": "启动中…",
+        "failed": "集群启动失败。"
+      },
+      "tasks": {
+        "title": "集群任务",
+        "terms": "列表 任务 完成 运行中 暂停 失败 取消",
+        "description": "本设备的全部集群任务及实时进度。",
+        "empty": "还没有集群任务。在上方启动一个。"
+      },
+      "board": {
+        "title": "任务面板",
+        "terms": "步骤 智能体 产物 事件 验证 暂停 恢复 取消",
+        "description": "打开任务的计划、工作者、产物和实时事件日志。",
+        "agents": "智能体",
+        "artifacts": "产物（经沙箱验证）",
+        "events": "实时事件（最新在前）",
+        "passed": "沙箱验证通过",
+        "failed": "沙箱验证失败",
+        "pause": "暂停",
+        "resume": "恢复",
+        "cancel": "取消",
+        "close": "关闭"
+      },
+      "status": {
+        "queued": "排队中",
+        "planning": "规划中",
+        "running": "运行中",
+        "reviewing": "评审中",
+        "verifying": "验证中",
+        "done": "完成",
+        "failed": "失败",
+        "paused": "已暂停",
+        "canceled": "已取消",
+        "pending": "待处理",
+        "active": "进行中",
+        "skipped": "已跳过",
+        "idle": "空闲",
+        "blocked": "阻塞"
+      }
+    },
     "mcp": {
       "title": "MCP",
       "terms": "mcp 服务器 模型上下文协议 工具 连接器 集成 oauth 保险库 linear notion sentry stripe vercel",

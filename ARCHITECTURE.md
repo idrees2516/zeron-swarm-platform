@@ -155,6 +155,11 @@ zeron/
     client/         zeron-client   # high-level sync client shared by mobile
     mobile/         zeron-mobile   # UniFFI library for iOS and Android
     mobile-bindgen/ zeron-mobile-bindgen # UniFFI Swift/Kotlin binding generator
+    swarm/          zeron-swarm    # swarm core: agents as durable (cursor, actions) scripts, event journal, memory, Rivet mirror
+    swarm-route/    zeron-swarm-route # OmniRoute client: policy×role routing, fallback chains, usage accounting
+    swarm-search/   zeron-swarm-search # web search providers, online code search (Sourcegraph/GitHub/ripgrep), repo RAG
+    swarm-sandbox/  zeron-swarm-sandbox # code verification backends: nvx, unkernel, docker, process
+    swarm-computer/ zeron-swarm-computer # browser computer use via CDP: snapshots with refs, act-on-ref, screenshots
   edge/                            # Cloudflare Worker + Durable Objects + `edge/vault/` (`zeron-vault`)
   dist/                            # platform icons, Info.plist, entitlements, Windows installer (.iss/.rc), .desktop
   scripts/                         # packaging, CI planner/admission/reuse, smoke rigs, profiling
@@ -200,6 +205,7 @@ Engine async runtime is **tokio** throughout:
 - **Plugin host & MCP server:** Ed25519 signature verification, snapshot staging, headless plugin services (`service.luau`), guardrails (`zeron-plugin-guard`), and Zeron's MCP server (`crates/mcp`) exposing chat, device, plugin, template, theme, visual, and command tools to agents.
 - **Agent accounts & auth:** multi-account credential-slot management, usage/rate-limit probes, OAuth flows, WorkOS auth through edge `/auth/*` routes (loopback callback headed, paste-code headless).
 - **Local previews (`crates/preview`):** automatic discovery of local dev servers and tunnelled preview sharing via `PreviewRoom` DO.
+- **Swarm orchestration (`crates/engine/src/swarm`, `crates/swarm*`, see `docs/swarm.md`):** three-layer cowork (main → coordinator → workers) where every agent is a durable `(cursor, actions)` script in `swarm.sqlite3`; steps gate on the sandbox verifier (nvx/unkernel/docker/process), searchers get live web + code search, model calls route through OmniRoute, and an optional Rivet endpoint mirrors tasks and agents onto durable objects. Exposed as `Swarm*` RPC, MCP tools, and the Settings → Swarm dashboard.
 
 ## 7. Edge (`edge/`)
 

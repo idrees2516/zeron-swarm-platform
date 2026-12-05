@@ -305,6 +305,28 @@ pub mod methods {
     pub const CANCEL_MCP_AUTH: &str = "CancelMcpAuth";
     pub const DISCONNECT_MCP_AUTH: &str = "DisconnectMcpAuth";
     pub const REFRESH_MCP_SERVERS: &str = "RefreshMcpServers";
+
+    // Swarm orchestration (zeron-swarm): task lifecycle, live watches,
+    // search/memory/sandbox/computer tools, and routing stats.
+    pub const SWARM_CREATE_TASK: &str = "SwarmCreateTask";
+    pub const SWARM_CANCEL_TASK: &str = "SwarmCancelTask";
+    pub const SWARM_PAUSE_TASK: &str = "SwarmPauseTask";
+    pub const SWARM_RESUME_TASK: &str = "SwarmResumeTask";
+    pub const SWARM_LIST_TASKS: &str = "SwarmListTasks";
+    pub const SWARM_GET_TASK: &str = "SwarmGetTask";
+    pub const WATCH_SWARM_TASKS: &str = "WatchSwarmTasks";
+    pub const WATCH_SWARM_TASK: &str = "WatchSwarmTask";
+    pub const SWARM_SEARCH_WEB: &str = "SwarmSearchWeb";
+    pub const SWARM_SEARCH_CODE: &str = "SwarmSearchCode";
+    pub const SWARM_MEMORY_SAVE: &str = "SwarmMemorySave";
+    pub const SWARM_MEMORY_SEARCH: &str = "SwarmMemorySearch";
+    pub const SWARM_MEMORY_LIST: &str = "SwarmMemoryList";
+    pub const SWARM_SANDBOX_VERIFY: &str = "SwarmSandboxVerify";
+    pub const SWARM_COMPUTER_LAUNCH: &str = "SwarmComputerLaunch";
+    pub const SWARM_COMPUTER_SNAPSHOT: &str = "SwarmComputerSnapshot";
+    pub const SWARM_COMPUTER_ACT: &str = "SwarmComputerAct";
+    pub const SWARM_ROUTE_STATS: &str = "SwarmRouteStats";
+    pub const SWARM_STATS: &str = "SwarmStats";
 }
 
 pub fn local_only(method: &str) -> bool {
@@ -366,6 +388,25 @@ pub fn local_only(method: &str) -> bool {
             | methods::REQUEST_MCP_CHANGE
             | methods::GET_MCP_REQUEST
             | methods::RESOLVE_MCP_REQUEST
+            | methods::SWARM_CREATE_TASK
+            | methods::SWARM_CANCEL_TASK
+            | methods::SWARM_PAUSE_TASK
+            | methods::SWARM_RESUME_TASK
+            | methods::SWARM_LIST_TASKS
+            | methods::SWARM_GET_TASK
+            | methods::WATCH_SWARM_TASKS
+            | methods::WATCH_SWARM_TASK
+            | methods::SWARM_SEARCH_WEB
+            | methods::SWARM_SEARCH_CODE
+            | methods::SWARM_MEMORY_SAVE
+            | methods::SWARM_MEMORY_SEARCH
+            | methods::SWARM_MEMORY_LIST
+            | methods::SWARM_SANDBOX_VERIFY
+            | methods::SWARM_COMPUTER_LAUNCH
+            | methods::SWARM_COMPUTER_SNAPSHOT
+            | methods::SWARM_COMPUTER_ACT
+            | methods::SWARM_ROUTE_STATS
+            | methods::SWARM_STATS
     )
 }
 
@@ -443,6 +484,20 @@ pub fn agent_allowed(method: &str) -> bool {
             | methods::UPDATE_THEME
             | methods::DELETE_THEME
             | methods::USE_THEME
+            // Swarm: agents may start swarms and use every swarm tool,
+            // but never pause/cancel/resume or watch streams.
+            | methods::SWARM_CREATE_TASK
+            | methods::SWARM_LIST_TASKS
+            | methods::SWARM_GET_TASK
+            | methods::SWARM_SEARCH_WEB
+            | methods::SWARM_SEARCH_CODE
+            | methods::SWARM_MEMORY_SAVE
+            | methods::SWARM_MEMORY_SEARCH
+            | methods::SWARM_MEMORY_LIST
+            | methods::SWARM_SANDBOX_VERIFY
+            | methods::SWARM_COMPUTER_SNAPSHOT
+            | methods::SWARM_COMPUTER_ACT
+            | methods::SWARM_ROUTE_STATS
     )
 }
 
@@ -613,6 +668,60 @@ mod tests {
                 )),
                 other => Err(RpcError::UnknownMethod(other.into())),
             }
+        }
+    }
+
+    #[test]
+    fn swarm_methods_are_local_only_with_agent_tools_but_user_only_control() {
+        for method in [
+            methods::SWARM_CREATE_TASK,
+            methods::SWARM_CANCEL_TASK,
+            methods::SWARM_PAUSE_TASK,
+            methods::SWARM_RESUME_TASK,
+            methods::SWARM_LIST_TASKS,
+            methods::SWARM_GET_TASK,
+            methods::WATCH_SWARM_TASKS,
+            methods::WATCH_SWARM_TASK,
+            methods::SWARM_SEARCH_WEB,
+            methods::SWARM_SEARCH_CODE,
+            methods::SWARM_MEMORY_SAVE,
+            methods::SWARM_MEMORY_SEARCH,
+            methods::SWARM_MEMORY_LIST,
+            methods::SWARM_SANDBOX_VERIFY,
+            methods::SWARM_COMPUTER_LAUNCH,
+            methods::SWARM_COMPUTER_SNAPSHOT,
+            methods::SWARM_COMPUTER_ACT,
+            methods::SWARM_ROUTE_STATS,
+            methods::SWARM_STATS,
+        ] {
+            assert!(local_only(method), "{method} must stay local-only");
+            assert!(peer_refused(method, &serde_json::Value::Null), "{method}");
+        }
+        for method in [
+            methods::SWARM_CREATE_TASK,
+            methods::SWARM_LIST_TASKS,
+            methods::SWARM_GET_TASK,
+            methods::SWARM_SEARCH_WEB,
+            methods::SWARM_SEARCH_CODE,
+            methods::SWARM_MEMORY_SAVE,
+            methods::SWARM_MEMORY_SEARCH,
+            methods::SWARM_MEMORY_LIST,
+            methods::SWARM_SANDBOX_VERIFY,
+            methods::SWARM_COMPUTER_SNAPSHOT,
+            methods::SWARM_COMPUTER_ACT,
+            methods::SWARM_ROUTE_STATS,
+        ] {
+            assert!(agent_allowed(method), "{method} should be agent-callable");
+        }
+        for method in [
+            methods::SWARM_CANCEL_TASK,
+            methods::SWARM_PAUSE_TASK,
+            methods::SWARM_RESUME_TASK,
+            methods::WATCH_SWARM_TASKS,
+            methods::WATCH_SWARM_TASK,
+            methods::SWARM_COMPUTER_LAUNCH,
+        ] {
+            assert!(!agent_allowed(method), "{method} is user-only");
         }
     }
 

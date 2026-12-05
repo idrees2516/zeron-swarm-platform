@@ -801,6 +801,7 @@ pub struct EngineRpc {
     viewport_focus: crate::desktop_notify::ViewportFocus,
     plugins: Option<crate::plugins::Plugins>,
     mcp_servers: Option<std::sync::Arc<crate::mcp_servers::McpServers>>,
+    swarm: Option<crate::swarm::SwarmHost>,
     engine_info: EngineInfo,
 }
 
@@ -864,12 +865,18 @@ impl EngineRpc {
             viewport_focus: Default::default(),
             plugins: None,
             mcp_servers: None,
+            swarm: None,
             engine_info,
         }
     }
 
     pub fn with_plugins(mut self, plugins: crate::plugins::Plugins) -> Self {
         self.plugins = Some(plugins);
+        self
+    }
+
+    pub fn with_swarm(mut self, swarm: crate::swarm::SwarmHost) -> Self {
+        self.swarm = Some(swarm);
         self
     }
 
@@ -3295,6 +3302,12 @@ impl RpcService for EngineRpc {
                 return Err(RpcError::Failed("MCP servers aren't available here".into()));
             };
             return Box::pin(async move { mcp_servers.handle_rpc(method, params).await }).await;
+        }
+        if crate::swarm::handles(method) {
+            let Some(swarm) = self.swarm.clone() else {
+                return Err(RpcError::Failed("Swarm orchestration isn't available here".into()));
+            };
+            return Box::pin(async move { crate::swarm::dispatch(&swarm, method, params).await }).await;
         }
         if crate::acp_registry::handles(method) {
             return Box::pin(crate::acp_registry::dispatch(

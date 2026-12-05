@@ -71,6 +71,7 @@ pub mod wake_update;
 pub mod self_schedule;
 pub mod sign_in_catalog;
 pub mod sessions;
+pub mod swarm;
 pub mod source_control;
 pub mod spaces;
 pub mod terminals;
@@ -183,6 +184,7 @@ pub struct EngineCore {
     pub local_import: Option<local_import::LocalImporter>,
     pub plugins: plugins::Plugins,
     pub mcp_servers: Arc<mcp_servers::McpServers>,
+    pub swarm: swarm::SwarmHost,
     workspace_scope: WorkspaceScope,
     auth: std::sync::Mutex<Option<Auth>>,
     links: std::sync::Mutex<Option<Arc<zeron_rpc::LinkCache>>>,
@@ -323,6 +325,11 @@ impl EngineCore {
         sessions.set_plugins(plugins.clone());
         let mcp_servers = mcp_servers::McpServers::new(&profile, data_dir, &device_id, edge.as_ref());
         sessions.set_mcp_servers(mcp_servers.clone());
+        // Swarm orchestration: three-layer cowork with durable checkpoints,
+        // sandbox verification, live search, and Rivet mirroring. Its store
+        // lives beside the docs store under the profile root.
+        let swarm = swarm::SwarmHost::open(profile.store_root())
+            .map_err(|err| EngineError::Other(format!("{err:#}")))?;
         if let Some(bin_dir) = managed::ensure_cli_shim(data_dir) {
             zeron_harness::set_zeron_cli_bin_dir(bin_dir);
             sessions.set_cli_shim_ready(true);
@@ -471,6 +478,7 @@ impl EngineCore {
             local_import,
             plugins,
             mcp_servers,
+            swarm,
             workspace_scope: profile.scope(),
             auth: std::sync::Mutex::new(None),
             links: std::sync::Mutex::new(None),
@@ -625,7 +633,8 @@ impl EngineCore {
         .with_harness_updates(self.harness_updates.clone())
         .with_viewport_focus(self.viewport_focus.clone())
         .with_plugins(self.plugins.clone())
-        .with_mcp_servers(self.mcp_servers.clone());
+        .with_mcp_servers(self.mcp_servers.clone())
+        .with_swarm(self.swarm.clone());
         if let Some(links) = self.links() {
             rpc = rpc.with_links(links);
         }

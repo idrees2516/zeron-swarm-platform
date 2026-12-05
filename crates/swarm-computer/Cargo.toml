@@ -1,0 +1,19 @@
+[package]
+name = "zeron-swarm-computer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+chromiumoxide = "0.9"
+futures.workspace = true
+base64 = "0.22"
+
+[dev-dependencies]
+tempfile.workspace = true
